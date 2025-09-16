@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>Dashboard - Sistem Pengelolaan Surat</title>
+    <link rel="stylesheet" href="./style-ultra-modern.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo-container">
+                    <div class="logo-icon">📋</div>
+                    <div class="logo-text">
+                        <h1>Sistem Pengelolaan Surat</h1>
+                        <p>Dinas Ketenagakerjaan Kabupaten Asahan</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="user-profile">
+                    <div class="user-avatar" id="userAvatar">AS</div>
+                    <div class="user-info">
+                        <span class="user-name" id="userName">Administrator System</span>
+                        <span class="user-role" id="userRole">Administrator</span>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">Keluar</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-container">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <nav class="nav-menu">
+                    <div class="nav-item active" data-page="dashboard">
+                        <div class="nav-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7"/>
+                                <rect x="14" y="3" width="7" height="7"/>
+                                <rect x="14" y="14" width="7" height="7"/>
+                                <rect x="3" y="14" width="7" height="7"/>
+                            </svg>
+                        </div>
+                        <span>Dashboard</span>
+                    </div>
+                    
+                    <div class="nav-item" data-page="surat-masuk">
+                        <div class="nav-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                        </div>
+                        <span>Surat Masuk</span>
+                    </div>
+                    
+                    <div class="nav-item" data-page="surat-keluar">
+                        <div class="nav-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="2,6 12,13 22,6"/>
+                            </svg>
+                        </div>
+                        <span>Surat Keluar</span>
+                    </div>
+                    
+                    <div class="nav-item" data-page="laporan">
+                        <div class="nav-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14,2 14,8 20,8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                            </svg>
+                        </div>
+                        <span>Laporan</span>
+                    </div>
+                    
+                    <div class="nav-item" data-page="arsip">
+                        <div class="nav-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="21,8 21,21 3,21 3,8"/>
+                                <rect x="1" y="3" width="22" height="5"/>
+                                <line x1="10" y1="12" x2="14" y2="12"/>
+                            </svg>
+                        </div>
+                        <span>Arsip</span>
+                    </div>
+                    
+                    <div class="nav-item" data-page="manajemen-user">
+                        <div class="nav-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <span>Manajemen User</span>
+                    </div>
+                    
+                    <div class="nav-item" data-page="pengaturan">
+                        <div class="nav-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                            </svg>
+                        </div>
+                        <span>Pengaturan</span>
+                    </div>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Dashboard Page -->
+                <div id="dashboard-page" class="page active">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h2>🏠 Dashboard</h2>
+                            <p>Selamat datang di sistem pengelolaan surat digital</p>
+                        </div>
+                    </div>
+
+                    <!-- Statistics Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon surat-masuk">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" fill="#667eea"/>
+                                    <polyline points="22,6 12,13 2,6" stroke="white" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number">1</div>
+                                <div class="stat-label">SURAT MASUK</div>
+                                <div class="stat-change positive">
+                                    <span class="change-icon">📈</span>
+                                    <span>+12% dari bulan lalu</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon surat-keluar">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" fill="#00bcd4"/>
+                                    <polyline points="2,6 12,13 22,6" stroke="white" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number">1</div>
+                                <div class="stat-label">SURAT KELUAR</div>
+                                <div class="stat-change positive">
+                                    <span class="change-icon">📈</span>
+                                    <span>+8% dari bulan lalu</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon menunggu">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" fill="#ff9800"/>
+                                    <polyline points="12,6 12,12 16,14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number">1</div>
+                                <div class="stat-label">MENUNGGU PERSETUJUAN</div>
+                                <div class="stat-change negative">
+                                    <span class="change-icon">📉</span>
+                                    <span>-5% dari bulan lalu</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon arsip">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <rect x="3" y="3" width="18" height="5" rx="2" fill="#e91e63"/>
+                                    <rect x="3" y="8" width="18" height="13" rx="2" fill="#e91e63" opacity="0.8"/>
+                                    <line x1="10" y1="12" x2="14" y2="12" stroke="white" stroke-width="2"/>
+                                </svg>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-number">0</div>
+                                <div class="stat-label">ARSIP</div>
+                                <div class="stat-change neutral">
+                                    <span class="change-icon">➖</span>
+                                    <span>Tidak ada perubahan</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Surat Masuk Page -->
+                <div id="surat-masuk-page" class="page">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h2>📥 Surat Masuk</h2>
+                            <p>Kelola dan proses surat masuk dengan efisien</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="showCreateModal('incoming')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                            Tambah Surat Masuk
+                        </button>
+                    </div>
+
+                    <div class="content-section">
+                        <div class="search-section">
+                            <div class="search-container">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"/>
+                                    <path d="M21 21l-4.35-4.35"/>
+                                </svg>
+                                <input type="text" id="searchIncoming" placeholder="Cari surat masuk..." class="search-input">
+                            </div>
+                        </div>
+
+                        <div class="letters-container" id="incomingLettersList">
+                            <!-- Letters will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Surat Keluar Page -->
+                <div id="surat-keluar-page" class="page">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h2>📤 Surat Keluar</h2>
+                            <p>Buat dan kelola surat keluar dengan mudah</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="showCreateModal('outgoing')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                            Buat Surat Keluar
+                        </button>
+                    </div>
+
+                    <div class="content-section">
+                        <div class="search-section">
+                            <div class="search-container">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"/>
+                                    <path d="M21 21l-4.35-4.35"/>
+                                </svg>
+                                <input type="text" id="searchOutgoing" placeholder="Cari surat keluar..." class="search-input">
+                            </div>
+                        </div>
+
+                        <div class="letters-container" id="outgoingLettersList">
+                            <!-- Letters will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Laporan Page -->
+                <div id="laporan-page" class="page">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h2>📊 Laporan</h2>
+                            <p>Generate dan kelola laporan sistem</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="generateReport()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14,2 14,8 20,8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                            </svg>
+                            Generate Laporan
+                        </button>
+                    </div>
+
+                    <div class="content-section">
+                        <div class="report-content">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">📈 Ringkasan Laporan</h3>
+                                </div>
+                                <div class="card-content">
+                                    <p>Fitur laporan akan segera tersedia. Anda dapat menggenerate laporan berdasarkan periode tertentu.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Arsip Page -->
+                <div id="arsip-page" class="page">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h2>🗂️ Arsip Surat</h2>
+                            <p>Kelola dan cari arsip surat dengan mudah</p>
+                        </div>
+                        <button class="btn btn-secondary" onclick="exportArchive()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7,10 12,15 17,10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Export Arsip
+                        </button>
+                    </div>
+
+                    <div class="content-section">
+                        <div class="search-section">
+                            <div class="search-container">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"/>
+                                    <path d="M21 21l-4.35-4.35"/>
+                                </svg>
+                                <input type="text" id="searchArchive" placeholder="Cari arsip surat..." class="search-input">
+                            </div>
+                        </div>
+
+                        <div class="letters-container" id="archivedLettersList">
+                            <!-- Archived letters will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manajemen User Page -->
+                <div id="manajemen-user-page" class="page">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h2>👥 Manajemen User</h2>
+                            <p>Kelola pengguna sistem</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="showCreateUserModal()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="8.5" cy="7" r="4"/>
+                                <line x1="20" y1="8" x2="20" y2="14"/>
+                                <line x1="23" y1="11" x2="17" y2="11"/>
+                            </svg>
+                            Tambah User
+                        </button>
+                    </div>
+
+                    <div class="content-section">
+                        <div class="table-container">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Nama</th>
+                                        <th>Username</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Departemen</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody">
+                                    <!-- Users will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pengaturan Page -->
+                <div id="pengaturan-page" class="page">
+                    <div class="page-header">
+                        <div class="page-title">
+                            <h2>⚙️ Pengaturan</h2>
+                            <p>Kelola profil dan preferensi sistem</p>
+                        </div>
+                    </div>
+
+                    <div class="settings-container">
+                        <!-- Profile Settings -->
+                        <div class="settings-section">
+                            <h3 class="section-title">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                Profil Pengguna
+                            </h3>
+                            
+                            <form id="profileForm" class="settings-form">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="profileName" class="form-label">Nama Lengkap</label>
+                                        <input type="text" id="profileName" name="fullName" class="form-input" required>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="profileUsername" class="form-label">Username</label>
+                                        <input type="text" id="profileUsername" name="username" class="form-input" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="profileEmail" class="form-label">Email</label>
+                                    <input type="email" id="profileEmail" name="email" class="form-input" required>
+                                </div>
+                                
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="profileDepartment" class="form-label">Departemen</label>
+                                        <select id="profileDepartment" name="department" class="form-select" required>
+                                            <option value="">Pilih Departemen</option>
+                                            <option value="Kepala Dinas">Kepala Dinas</option>
+                                            <option value="Sekretariat">Sekretariat</option>
+                                            <option value="Bidang Penempatan dan Perluasan Kerja">Bidang Penempatan dan Perluasan Kerja</option>
+                                            <option value="Bidang Hubungan Industrial dan Persyaratan Kerja">Bidang Hubungan Industrial dan Persyaratan Kerja</option>
+                                            <option value="Bidang Pelatihan dan Produktivitas Tenaga Kerja">Bidang Pelatihan dan Produktivitas Tenaga Kerja</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="profileRole" class="form-label">Role</label>
+                                        <select id="profileRole" name="role" class="form-select" required>
+                                            <option value="">Pilih Role</option>
+                                            <option value="Staff">Staff</option>
+                                            <option value="Kepala Bidang">Kepala Bidang</option>
+                                            <option value="Sekretaris">Sekretaris</option>
+                                            <option value="Kepala Dinas">Kepala Dinas</option>
+                                            <option value="Administrator">Administrator</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                                        <polyline points="17,21 17,13 7,13 7,21"/>
+                                        <polyline points="7,3 7,8 15,8"/>
+                                    </svg>
+                                    Simpan Profil
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Create Letter Modal -->
+    <div id="createModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle" class="modal-title">Tambah Surat</h3>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="letterForm">
+                    <div class="form-group">
+                        <label for="subject" class="form-label">Subjek Surat</label>
+                        <input type="text" id="subject" name="subject" class="form-input" required placeholder="Masukkan subjek surat">
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="sender" class="form-label">Pengirim</label>
+                            <input type="text" id="sender" name="sender" class="form-input" required placeholder="Nama pengirim">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="recipient" class="form-label">Penerima</label>
+                            <input type="text" id="recipient" name="recipient" class="form-input" required placeholder="Nama penerima">
+                        </div>
+                    </div>
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="letterNumber" class="form-label">Nomor Surat</label>
+                            <input type="text" id="letterNumber" name="letterNumber" class="form-input" placeholder="Nomor surat (opsional)">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="priority" class="form-label">Prioritas</label>
+                            <select id="priority" name="priority" class="form-select" required>
+                                <option value="rendah">Rendah</option>
+                                <option value="sedang" selected>Sedang</option>
+                                <option value="tinggi">Tinggi</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="content" class="form-label">Isi Surat</label>
+                        <textarea id="content" name="content" class="form-textarea" required placeholder="Masukkan isi surat..." rows="6"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="closeModal()">Batal</button>
+                <button type="submit" form="letterForm" class="btn btn-primary">Simpan Surat</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./app-ultra-modern.js"></script>
+</body>
+</html>

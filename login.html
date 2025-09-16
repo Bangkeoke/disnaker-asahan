@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>Login - Sistem Pengelolaan Surat Digital</title>
+    <link rel="stylesheet" href="./style-ultra-modern.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body class="login-body">
+    <!-- Floating Particles Background -->
+    <div class="floating-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="login-container">
+        <!-- Left Side - Login Form -->
+        <div class="login-left">
+            <div class="login-form-container">
+                <!-- Logo and Title -->
+                <div class="login-header">
+                    <div class="login-logo">📋</div>
+                    <h1>Selamat Datang</h1>
+                    <p class="login-subtitle">Masuk ke Sistem Pengelolaan Surat Digital</p>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="login-form">
+                    <!-- Username/Email Field -->
+                    <div class="form-group">
+                        <label for="username" class="form-label">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                            Username atau Email
+                        </label>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            name="username" 
+                            class="form-input" 
+                            required 
+                            autocomplete="username"
+                            placeholder="Masukkan username atau email"
+                            autofocus
+                        >
+                        <div class="form-error" id="usernameError"></div>
+                        <div class="form-success" id="usernameSuccess"></div>
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="form-group">
+                        <label for="password" class="form-label">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <circle cx="12" cy="16" r="1"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                            Password
+                        </label>
+                        <div class="password-input-container">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                class="form-input password-input" 
+                                required 
+                                autocomplete="current-password"
+                                placeholder="Masukkan password Anda"
+                                minlength="6"
+                            >
+                            <button type="button" id="togglePassword" class="password-toggle" tabindex="-1">
+                                <svg class="eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                                <svg class="eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: none;">
+                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                                    <line x1="1" y1="1" x2="23" y2="23"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="form-error" id="passwordError"></div>
+                        <div class="form-success" id="passwordSuccess"></div>
+                    </div>
+
+                    <!-- Remember Me and Forgot Password -->
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="rememberMe" name="rememberMe">
+                            <span class="checkmark"></span>
+                            <span class="checkbox-text">Ingat saya</span>
+                        </label>
+                        <a href="#" class="forgot-password" onclick="showForgotPassword()">Lupa password?</a>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary btn-login" id="loginButton">
+                        <span class="btn-content">
+                            <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                                <polyline points="10,17 15,12 10,7"/>
+                                <line x1="15" y1="12" x2="3" y2="12"/>
+                            </svg>
+                            <span class="btn-text">Masuk ke Dashboard</span>
+                        </span>
+                        <span class="btn-loading">
+                            <div class="loading-spinner"></div>
+                            <span class="loading-text">Memproses...</span>
+                        </span>
+                    </button>
+
+                    <!-- Register Link -->
+                    <div class="form-footer">
+                        <p>Belum memiliki akun? <a href="#" class="register-link" onclick="showRegisterForm()">Daftar sekarang</a></p>
+                    </div>
+                </form>
+
+                <!-- Register Form (Hidden by default) -->
+                <form id="registerForm" class="login-form register-form" style="display: none;">
+                    <div class="login-header">
+                        <div class="login-logo">📋</div>
+                        <h1>Bergabung dengan Kami</h1>
+                        <p class="login-subtitle">Daftar untuk mengakses sistem pengelolaan surat</p>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="registerFullName" class="form-label">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                Nama Lengkap
+                            </label>
+                            <input type="text" id="registerFullName" name="fullName" class="form-input" required placeholder="Nama lengkap">
+                            <div class="form-error" id="fullNameError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerUsername" class="form-label">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="8.5" cy="7" r="4"/>
+                                </svg>
+                                Username
+                            </label>
+                            <input type="text" id="registerUsername" name="username" class="form-input" required placeholder="Username">
+                            <div class="form-error" id="registerUsernameError"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registerEmail" class="form-label">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                            Email
+                        </label>
+                        <input type="email" id="registerEmail" name="email" class="form-input" required placeholder="Email address">
+                        <div class="form-error" id="registerEmailError"></div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="registerDepartment" class="form-label">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 21h18"/>
+                                    <path d="M5 21V7l8-4v18"/>
+                                    <path d="M19 21V11l-6-4"/>
+                                </svg>
+                                Departemen
+                            </label>
+                            <select id="registerDepartment" name="department" class="form-select" required>
+                                <option value="">Pilih Departemen</option>
+                                <option value="Kepala Dinas">Kepala Dinas</option>
+                                <option value="Sekretariat">Sekretariat</option>
+                                <option value="Bidang Penempatan dan Perluasan Kerja">Bidang Penempatan dan Perluasan Kerja</option>
+                                <option value="Bidang Hubungan Industrial dan Persyaratan Kerja">Bidang Hubungan Industrial dan Persyaratan Kerja</option>
+                                <option value="Bidang Pelatihan dan Produktivitas Tenaga Kerja">Bidang Pelatihan dan Produktivitas Tenaga Kerja</option>
+                            </select>
+                            <div class="form-error" id="departmentError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerRole" class="form-label">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 12l2 2 4-4"/>
+                                    <path d="M21 12c-1 0-3-1-3-3s2-3 3-3 3 1 3 3-2 3-3 3"/>
+                                    <path d="M3 12c1 0 3-1 3-3s-2-3-3-3-3 1-3 3 2 3 3 3"/>
+                                </svg>
+                                Role
+                            </label>
+                            <select id="registerRole" name="role" class="form-select" required>
+                                <option value="">Pilih Role</option>
+                                <option value="Staff">Staff</option>
+                                <option value="Kepala Bidang">Kepala Bidang</option>
+                                <option value="Sekretaris">Sekretaris</option>
+                                <option value="Kepala Dinas">Kepala Dinas</option>
+                            </select>
+                            <div class="form-error" id="roleError"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="registerPassword" class="form-label">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                    <circle cx="12" cy="16" r="1"/>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                </svg>
+                                Password
+                            </label>
+                            <input type="password" id="registerPassword" name="password" class="form-input" required placeholder="Password" minlength="6">
+                            <div class="form-error" id="registerPasswordError"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="registerConfirmPassword" class="form-label">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                    <circle cx="12" cy="16" r="1"/>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                </svg>
+                                Konfirmasi Password
+                            </label>
+                            <input type="password" id="registerConfirmPassword" name="confirmPassword" class="form-input" required placeholder="Konfirmasi password" minlength="6">
+                            <div class="form-error" id="confirmPasswordError"></div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-register" id="registerButton">
+                        <span class="btn-content">
+                            <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="8.5" cy="7" r="4"/>
+                                <line x1="20" y1="8" x2="20" y2="14"/>
+                                <line x1="23" y1="11" x2="17" y2="11"/>
+                            </svg>
+                            <span class="btn-text">Daftar Sekarang</span>
+                        </span>
+                        <span class="btn-loading">
+                            <div class="loading-spinner"></div>
+                            <span class="loading-text">Memproses...</span>
+                        </span>
+                    </button>
+
+                    <div class="form-footer">
+                        <p>Sudah memiliki akun? <a href="#" class="login-link" onclick="showLoginForm()">Masuk sekarang</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Right Side - Hero Section -->
+        <div class="login-right">
+            <div class="hero-content">
+                <div class="hero-logo">📋</div>
+                <h1>Sistem Pengelolaan Surat Digital</h1>
+                <h2>Dinas Ketenagakerjaan Kabupaten Asahan</h2>
+                <p>Platform digital terpadu untuk mengelola surat masuk, surat keluar, dan disposisi dengan efisien, modern, dan terorganisir menggunakan teknologi terdepan.</p>
+
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">📥</div>
+                        <div class="feature-text">
+                            <h3>Surat Masuk</h3>
+                            <p>Kelola dan proses surat masuk dengan mudah dan cepat</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">📤</div>
+                        <div class="feature-text">
+                            <h3>Surat Keluar</h3>
+                            <p>Buat dan kirim surat keluar dengan sistem terintegrasi</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">📋</div>
+                        <div class="feature-text">
+                            <h3>Disposisi</h3>
+                            <p>Sistem disposisi real-time dengan tracking lengkap</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-item">
+                        <div class="feature-icon">🗂️</div>
+                        <div class="feature-text">
+                            <h3>Arsip Digital</h3>
+                            <p>Penyimpanan dan pencarian dokumen yang aman dan cepat</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Container -->
+    <div id="messageContainer"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner-large"></div>
+            <p>Memproses login...</p>
+        </div>
+    </div>
+
+    <script src="./login.js"></script>
+</body>
+</html>
